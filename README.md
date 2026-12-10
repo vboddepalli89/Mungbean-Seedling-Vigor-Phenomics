@@ -1,4 +1,6 @@
-**"UAV-based high-throughput phenotyping enables genetic dissection and genomic prediction of early seedling vigor in mungbean (Vigna radiata L.)"**
+# Mungbean Seedling Vigor Phenomics
+
+Code accompanying the manuscript **"UAV-based high-throughput phenotyping enables genetic dissection and genomic prediction of early seedling vigor in mungbean (Vigna radiata L.)"**, under revision at *The Plant Phenome Journal*.
 
 ## Project Overview
 
@@ -8,7 +10,7 @@ Successful mungbean establishment depends on early seedling vigor (SVG). This pr
 
 The analysis follows a four-stage pipeline:
 
-1. **Trait Extraction** (`Vegetation Index, Canopy Height, Canopy Area Extraction.ipynb`)
+1. **Trait Extraction** (`uav_trait_extraction.ipynb`)
     * Python/OpenCV script for ExG-based canopy masking ($ExG \ge 0.1$).
     * Derivation of morphological traits (CHT, CC, CVI) and spectral indices (ExGR, NGRDI).
 
@@ -17,10 +19,10 @@ The analysis follows a four-stage pipeline:
     * Accounting for field heterogeneity (up to 77.8% phenotypic variance) to estimate BLUEs.
 
 3. **Genome-Wide Association Studies (GWAS)**
-    * `gwas_inti_GAPIT pipeine.Rmd`: Implementation of BLINK and FarmCPU models.
-    * `SVEN_GWAS.txt`: Selection of Variable Ensemble (SVEN) for ultra-high dimensional mapping.
+    * `gwas_gapit_pipeline.Rmd`: Implementation of BLINK and FarmCPU models.
+    * `sven_gwas.R`: Selection of Variable Ensemble (SVEN) for ultra-high dimensional mapping.
 
-4. **Genomic Prediction** (`Genomic_prediction_analysis.txt`)
+4. **Genomic Prediction** (`genomic_prediction_analysis.R`)
     * 10-fold cross-validation for standard gBLUP.
     * Augmented WGP+SNP models utilizing significant GWAS hits as fixed effects.
 
@@ -35,10 +37,18 @@ The analysis follows a four-stage pipeline:
 * **Python 3.x**: `arcpy`, `OpenCV`, `pandas`, `numpy`
 * **R 4.4.2**: `SpATS`, `GAPIT`, `rrBLUP`, `emmeans`, `moments`
 
+## Running the Scripts
+
+1. Clone the repository and open R with the repository root as the working directory.
+2. Place the input files listed in [`data/README.md`](data/README.md) in the `data/` folder.
+3. Run `spatial_analysis_vigor.Rmd`, then `gwas_gapit_pipeline.Rmd`, `sven_gwas.R` and `genomic_prediction_analysis.R`. Scripts read inputs from `data/` and write most results to `output/`; GAPIT and the genomic prediction script write their result files to the working directory.
+
+The trait extraction notebook runs in an ArcGIS Pro Python environment (`arcpy`) and processes orthomosaics and DSMs plot by plot; the input folder is entered when the notebook starts.
+
 ## Data Availability
 
 * **Phenotypic Data**: Final BLUEs and prediction results are provided in the journal's Supplementary Material.
-* **Sample Data**: A subset of raw data is provided in the `/data` folder for pipeline validation.
+* **Raw Plot Data**: Plot-level trait data will be released with the published article. The `data/` folder is where input files go when running the scripts.
 * **Genotypic Data**: Publicly accessible via the [Legume Information System](https://data.legumeinfo.org/Vigna/radiata/genomes/Weilv-9.gnm1.5TZZ/).
 
 ## Citation

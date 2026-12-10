@@ -47,3 +47,10 @@ po/*~
 
 # RStudio Connect folder
 rsconnect/
+
+# Input data and results are not tracked
+data/*
+!data/README.md
+output/
+GAPIT.*
+*.rds

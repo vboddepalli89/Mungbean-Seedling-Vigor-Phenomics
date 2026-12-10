@@ -28,9 +28,9 @@ library(GAPIT)
 
 ```{r}
 
-#setwd("C:\\Users\\naresh89\\Desktop\\My projects\\GWAS\\Analysis_2024\\BLINK_MLM")
-myY <- read.table("C:\\Users\\naresh89\\Desktop\\My projects\\gwas\\seedlingvigor&seedweight\\GWAS_2026\\gwas_26\\blues.csv _phenotype.txt", head = TRUE)
-myG <- read.table("C:\\Users\\naresh89\\Desktop\\My projects\\gwas\\seedlingvigor&seedweight\\GWAS_2026\\gwas_26\\blues.csv _genotype.hmp.txt", comment.char = "")
+# Run from the repository root. Inputs are read from data/. GAPIT writes its result files to the working directory.
+myY <- read.table(file.path("data", "blues.csv _phenotype.txt"), head = TRUE)
+myG <- read.table(file.path("data", "blues.csv _genotype.hmp.txt"), comment.char = "")
 
 #myG <- read.table("mdp_genotype_test.hmp.txt", head = FALSE)
 myGAPIT <- GAPIT(G=myG, output.numerical=TRUE)
@@ -38,10 +38,7 @@ myGD= myGAPIT$GD
 myGM= myGAPIT$GM
 
 
-#myGD=read.table("C:\\Users\\naresh89\\Desktop\\My projects\\GWAS\\Analysis_2024\\2023\\GAPIT.Genotype.Numerical.txt",head=T)
-#myGM=read.table("C:\\Users\\naresh89\\Desktop\\My projects\\GWAS\\Analysis_2024\\2023\\GAPIT.Genotype.map.txt",head=T)
 #Step 2: Run GAPIT
-#setwd("C:\\Users\\naresh89\\Desktop\\My projects\\GWAS\\Analysis_2024\\2023\\BLINK_farmCPU")
 myGAPIT <- GAPIT(
   Y=myY,
   GD=myGD,
@@ -60,7 +57,7 @@ library(data.table)
 
 # 1. SETTINGS
 # Path to your GWAS results
-setwd(r"(C:\Users\naresh89\Desktop\My projects\gwas\seedlingvigor&seedweight\GWAS_2026\gwas_26\post_GWAS)")
+# GAPIT result files are read from the working directory (the repository root)
 
 # Threshold Calculation (Based on your PLINK analysis)
 M_eff     <- 2513
@@ -158,7 +155,7 @@ library(patchwork)
 # 1. SETTINGS
 # ==============================================================================
 # Point to your results folder
-res_dir <- setwd(r"(C:\Users\naresh89\Desktop\My projects\gwas\seedlingvigor&seedweight\GWAS_2026\gwas_26\post_GWAS)")
+res_dir <- "."
 # --- THRESHOLDS ---
 M_eff       <- 2513
 thr_sig_p    <- 0.05 / M_eff
@@ -320,8 +317,8 @@ make_qq_plot <- function(df_tr, model_cols){
 # ==============================================================================
 # 4. BUILD & SAVE
 # ==============================================================================
-out_dir <- file.path(res_dir, "plots_combined_v3")
-dir.create(out_dir, showWarnings = FALSE)
+out_dir <- file.path("output", "plots_combined_v3")
+dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
 
 all_traits <- unique(gwas_all$trait)
 combined_list <- list()
@@ -353,11 +350,11 @@ print(paste("✅ Done! Plots saved to:", out_dir))
 library(data.table)
 
 # 1. SETTINGS
-#setwd("C:/Users/naresh89/Desktop/My projects/gwas/Seed image analysis/GWAS_Weilv9/GWAS_results")
+# Significant hits come from the extraction step above
 
 hits_file  <- "Significant_GWAS_Hits_ALL_Traits.csv"
-geno_file  <- "blues.csv _genotype.hmp.txt"  # HapMap format
-pheno_file <- "blues.csv _phenotype.txt"
+geno_file  <- file.path("data", "blues.csv _genotype.hmp.txt")  # HapMap format
+pheno_file <- file.path("data", "blues.csv _phenotype.txt")
 
 # 2. LOAD DATA
 print("Loading files...")

@@ -9,7 +9,7 @@ detectCores()
 
 # Import and prepare genotype data
 geno_raw <- read.table(
-  "vigor_numerical.txt",
+  file.path("data", "vigor_numerical.txt"),
   header = TRUE,
   sep = "\t",
   row.names = 1,
@@ -31,7 +31,7 @@ cat("Proportion of missing data:", round(missing_prop * 100, 2), "%\n")
 X[1:5, 1:10]
 
 # Import phenotype data (BLUPs)
-pheno <- read.csv("blues.csv", stringsAsFactors = FALSE)
+pheno <- read.csv(file.path("data", "blues.csv"), stringsAsFactors = FALSE)
 
 cat("Phenotype data dimensions:", dim(pheno), "\n")
 cat("Trait names:", colnames(pheno)[-1], "\n")
@@ -342,11 +342,11 @@ library(patchwork)
 ##----------------------------------------------------------
 ## 1. Setup and input
 ##----------------------------------------------------------
-setwd(r"(C:\Users\naresh89\Desktop\My projects\gwas\seedlingvigor&seedweight\Genomic_prediction\GBLUP_SNP)")
+# Run from the repository root. Inputs are read from data/; results are written to the working directory.
 
 ## genotype
 geno_raw <- read.table(
-  "vigor_numerical.txt",
+  file.path("data", "vigor_numerical.txt"),
   header = TRUE,
   sep = "\t",
   row.names = 1,
@@ -360,13 +360,13 @@ X <- apply(X, 2, as.numeric)
 rownames(X) <- rownames(geno_raw)
 
 ## phenotype (blues)
-blues <- read.csv("blues.csv", stringsAsFactors = FALSE)
+blues <- read.csv(file.path("data", "blues.csv"), stringsAsFactors = FALSE)
 cat("Phenotype dimensions:", dim(blues), "\n")
 cat("Phenotype traits:", colnames(blues)[-1], "\n")
 
 ## trait specific significant SNPs
 ## file must have columns: Trait, SNP
-snps_all <- read.csv("sig_snps_3.csv", stringsAsFactors = FALSE)
+snps_all <- read.csv(file.path("data", "sig_snps_3.csv"), stringsAsFactors = FALSE)
 
 ##----------------------------------------------------------
 ## 2. Match taxa between genotype and phenotype
@@ -625,7 +625,8 @@ library(tidyr)
 library(ggplot2)
 library(readr)
 
-setwd("C:/Users/naresh89/Desktop/My projects/gwas/Seed image analysis/Genomic_prediction/seedGP/revised_gBLUP")
+# Compares saved accuracy files from the GBLUP and GBLUP+SNP runs.
+# Update the file names below to match the timestamped files written by your runs.
 
 ## -----------------------------------------------------------
 ## FILES (names already harmonized by you)
@@ -691,7 +692,7 @@ print(comp_tbl)
 ## -----------------------------------------------------------
 ## 2) REBUILD CI FOR WHOLE-GENOME (now names match)
 ## -----------------------------------------------------------
-blues   <- read.csv("blues.csv", stringsAsFactors = FALSE)
+blues   <- read.csv(file.path("data", "blues.csv"), stringsAsFactors = FALSE)
 gebv_wg <- read.csv("WGP_SeedTraits_GEBVs_2025-11-14_1544.csv", stringsAsFactors = FALSE)
 
 get_topk <- function(x, taxa, k = 10, decreasing = TRUE) {

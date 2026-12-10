@@ -45,13 +45,15 @@ library(viridis)
 library(ggpubr)
 
 # Set output directory
-out_dir <- getwd()
+# Run from the repository root. Inputs are read from data/ and outputs are written to output/.
+out_dir <- "output"
+dir.create(out_dir, showWarnings = FALSE)
 ```
 
 ## Read Data
 
 ```{r read-data}
-raw <- read.csv("rawdata_vigor_all.csv", stringsAsFactors = FALSE)
+raw <- read.csv(file.path("data", "rawdata_vigor_all.csv"), stringsAsFactors = FALSE)
 
 # Convert to appropriate types
 raw$env    <- as.factor(raw$env)
@@ -429,7 +431,7 @@ p_env_blues <- ggplot(blues_env_all, aes(x = env, y = BLUE, fill = env)) +
   scale_fill_viridis_d()
 
 # Then, save it with specific dimensions for 18 facets
-ggsave(filename = "Boxplots_Env_Wise_BLUEs.png", 
+ggsave(filename = file.path(out_dir, "Boxplots_Env_Wise_BLUEs.png"), 
        plot = p_env_blues,
        width = 15,    # Wide enough for 3 columns
        height = 20,   # Tall enough for 6 rows of facets
