@@ -53,7 +53,7 @@ The trait extraction notebook runs in an ArcGIS Pro Python environment (`arcpy`)
 
 ## Citation
 
-Boddepalli, V.N., Shen, Y., Dutta, S., & Singh, A. (2026). UAV-based high-throughput phenotyping enables genetic dissection and genomic prediction of early seedling vigor in mungbean (*Vigna radiata* L.). 
+Boddepalli, V.N., Shen, Y., Dutta, S., & Singh, A. (2026). UAV-based high-throughput phenotyping enables genetic dissection and genomic prediction of early seedling vigor in mungbean (*Vigna radiata* L.). Preprint: https://doi.org/10.22541/essoar.15005308/v1
 
 ## Contact
 
